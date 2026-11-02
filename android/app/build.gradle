@@ -1,5 +1,13 @@
 apply plugin: 'com.android.application'
 
+// Telebirr InApp SDK (vendor AARs, local files only). Drop them into android/app/libs/:
+//   debug builds   -> EthiopiaPaySdkModule-uat-release.aar  (use with backend TELEBIRR_ENV=test)
+//   release builds -> EthiopiaPaySdkModule-prod-release.aar  (use with TELEBIRR_ENV=production)
+// The TelebirrPay plugin source is only compiled for a variant whose AAR is present, so the app
+// still builds (and the PWA falls back to the web checkout) without them.
+def telebirrUatAar = file('libs/EthiopiaPaySdkModule-uat-release.aar')
+def telebirrProdAar = file('libs/EthiopiaPaySdkModule-prod-release.aar')
+
 android {
     namespace = "com.bahirandelivery.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -28,12 +36,20 @@ android {
         release {
             signingConfig signingConfigs.release
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
     lint {
         checkReleaseBuilds false
         abortOnError false
+    }
+    sourceSets {
+        if (telebirrUatAar.exists()) {
+            debug.java.srcDir 'src/telebirr/java'
+        }
+        if (telebirrProdAar.exists()) {
+            release.java.srcDir 'src/telebirr/java'
+        }
     }
 }
 
@@ -54,6 +70,12 @@ dependencies {
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
+    if (telebirrUatAar.exists()) {
+        debugImplementation files(telebirrUatAar)
+    }
+    if (telebirrProdAar.exists()) {
+        releaseImplementation files(telebirrProdAar)
+    }
 }
 
 apply from: 'capacitor.build.gradle'

@@ -1,0 +1,24 @@
+{
+  "name": "capacitor-telebirr-pay",
+  "version": "1.0.0",
+  "description": "Capacitor plugin for the Telebirr InApp payment SDK (iOS). Android lives in android/app/src/telebirr.",
+  "private": true,
+  "files": [
+    "ios/Sources",
+    "ios/EthiopiaPaySDK.xcframework",
+    "Package.swift"
+  ],
+  "keywords": [
+    "capacitor",
+    "plugin",
+    "telebirr"
+  ],
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    }
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=8.0.0"
+  }
+}

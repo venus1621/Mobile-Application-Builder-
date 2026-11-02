@@ -35,6 +35,23 @@
         </provider>
     </application>
 
+    <!-- Package visibility (Android 11+) so the Telebirr SDK can detect the Telebirr app.
+         Verify against the vendor demo's manifest; a missing entry makes the SDK return -10. -->
+    <queries>
+        <!-- Telebirr testbed ("SuperAppTestBed.apk"): package + the entry points its manifest exports. -->
+        <package android:name="com.ethiotelecom.telebirr.customer.uat" />
+        <intent>
+            <action android:name="com.ethiotelecom.telebirr.customer.uat.easier.dev.JUMP_APP_ACTION" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="ethiopia" />
+        </intent>
+        <!-- Also declared by the Telebirr SDK's own manifest (with ...customer.sit); likely the production app. -->
+        <package android:name="cn.tydic.ethiopay" />
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
