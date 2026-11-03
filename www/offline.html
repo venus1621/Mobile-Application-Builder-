@@ -283,7 +283,7 @@
     async function checkOnline() {
       if (!navigator.onLine) return false
       try {
-        const res = await fetch('https://app.bahirandelivery.com/api/config/fees', {
+        const res = await fetch('https://dev.bahirandelivery.com/api/config/fees', {
           method: 'HEAD',
           cache: 'no-store',
           signal: AbortSignal.timeout(5000),
