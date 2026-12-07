@@ -8,7 +8,6 @@
     "cleartext": false,
     "allowNavigation": [
       "app.bahirandelivery.com",
-      "dev.bahirandelivery.com",
       "checkout.chapa.co",
       "api.chapa.co"
     ]

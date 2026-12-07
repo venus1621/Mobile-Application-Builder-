@@ -1,7 +1,7 @@
 import { Capacitor } from 'https://esm.sh/@capacitor/core@8'
 import { PushNotifications } from 'https://esm.sh/@capacitor/push-notifications@8'
 
-const PWA_URL     = 'https://dev.bahirandelivery.com/pwa/user/'
+const PWA_URL     = 'https://app.bahirandelivery.com/pwa/user'
 const OFFLINE_URL = '/offline.html'
 
 // ── Splash progress helper (safe to call even if splash is gone) ──
@@ -16,7 +16,7 @@ async function isOnline() {
 
   // Try a lightweight HEAD request to your own server
   try {
-    const res = await fetch('https://dev.bahirandelivery.com/api/config/fees', {
+    const res = await fetch('https://app.bahirandelivery.com/api/config/fees', {
       method: 'HEAD',
       cache: 'no-store',
       signal: AbortSignal.timeout(5000),
